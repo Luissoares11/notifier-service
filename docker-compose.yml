@@ -10,6 +10,9 @@ services:
       - notifier-data:/data
     ports:
       - "127.0.0.1:8030:8030"
+    # Same network as calendar-service, so it can reach it by container name
+    networks:
+      - edith-network
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8030/health')"]
       interval: 30s
@@ -18,3 +21,7 @@ services:
 
 volumes:
   notifier-data:
+
+networks:
+  edith-network:
+    external: true
