@@ -36,7 +36,14 @@ BIRTHDAY = [
     ("9am", time(9, 0), "today"),
 ]
 
+VALORANT = [
+    ("1d", timedelta(days=1), "tomorrow"),
+    ("1h", timedelta(hours=1), "in 1 hour"),
+    ("5m", timedelta(minutes=5), "in 5 minutes"),
+]
+
 TYPES = {
+    "valorant": {"emoji": "🎮", "alerts": VALORANT, "show_time": True},
     "exam": {"emoji": "🎓", "alerts": STANDARD, "show_time": True},
     "appointment": {"emoji": "🏥", "alerts": STANDARD, "show_time": True},
     "meeting": {"emoji": "💼", "alerts": STANDARD, "show_time": True},

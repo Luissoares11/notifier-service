@@ -80,8 +80,13 @@ def due_alerts(events, now):
 
         for occ in _occurrences(start, ev.get("recurrence"), now):
             when_text = occ.strftime(fmt)
-            for key, when, phrase in cfg["alerts"]:
-                alert_at, cutoff = _window(occ, when)
+            windows = [_window(occ, when) for _, when, _ in cfg["alerts"]]
+            for (key, _, phrase), (alert_at, cutoff) in zip(cfg["alerts"], windows):
+                # An alert's window closes when the next alert of the same type becomes due,
+                # so a later alert never re-fires an earlier one that was not sent yet.
+                later = [a for a, _ in windows if a > alert_at]
+                if later:
+                    cutoff = min(cutoff, min(later))
                 if alert_at <= now < cutoff:
                     out.append(
                         {

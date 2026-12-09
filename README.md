@@ -25,11 +25,12 @@ If nobody is subscribed or delivery fails, the alert is not marked as sent and i
 | `meeting` 💼 | 1 week, 2 days, 1 day, 1 hour before |
 | `deadline` ⚠️ | 1 week, 2 days, 1 day, 1 hour before |
 | `other` 📅 | 1 week, 2 days, 1 day, 1 hour before |
+| `valorant` 🎮 | 1 day, 1 hour, 5 minutes before |
 | `birthday` 🎂 | 1 week before, 1 day before, 9:00 on the day |
 
 Unknown types (for example `personal`) use the `other` rules. Rules live in `config.py`.
 
-An alert only fires if it became due in the last 2 hours (`GRACE`) and the event has not started. That covers short downtime and stops a new event from instantly firing alerts that are already in the past. The `9am` birthday alert stays valid until midnight.
+An alert only fires if it became due in the last 2 hours (`GRACE`), the event has not started, and the next alert of the same type has not become due yet. That covers short downtime and stops a new event from instantly firing alerts that are already in the past. The `9am` birthday alert stays valid until midnight.
 
 ## Time and recurrence
 
